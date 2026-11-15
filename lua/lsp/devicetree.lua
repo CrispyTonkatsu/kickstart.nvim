@@ -5,20 +5,16 @@ return {
     local configs = require 'lspconfig.configs'
     local capabilities = vim.lsp.protocol.make_client_capabilities()
 
-    -- Automatically detect the parent folder containing both blinky and zephyr
-    local cwd = vim.fn.getcwd()
-    -- If you open nvim inside blinky/, the parent is workspace root.
-    -- Adjust 'parent_dir' if your root is one level higher.
-    local parent_dir = vim.fn.fnamemodify(cwd, ':h')
-    local zephyr_path = parent_dir .. '/zephyr'
-    local blinky_path = cwd -- or parent_dir .. '/blinky'
+    -- Workspace root is the current working directory containing 'zephyr/' and 'app/'
+    local workspace_dir = vim.fn.getcwd()
+    local zephyr_path = workspace_dir .. '/zephyr'
 
     if not configs.devicetree_ls then
       configs.devicetree_ls = {
         default_config = {
           cmd = { 'devicetree-language-server', '--stdio' },
           filetypes = { 'dts', 'dtsi' },
-          root_dir = lspconfig.util.root_pattern('zephyr', '.git', '.'),
+          root_dir = lspconfig.util.root_pattern('zephyr', 'flake.nix', '.git', '.'),
           settings = {
             devicetree = {
               defaultIncludePaths = {
@@ -31,7 +27,7 @@ return {
                 zephyr_path .. '/dts/vendor/nordic',
                 zephyr_path .. '/include',
               },
-              cwd = blinky_path,
+              cwd = workspace_dir,
               defaultBindingType = 'Zephyr',
               defaultZephyrBindings = {
                 zephyr_path .. '/dts/bindings',
@@ -41,9 +37,12 @@ return {
               contexts = {
                 {
                   -- Ensure this points directly to your board file inside zephyr
-                  dtsFile = zephyr_path .. '/boards/seeed/xiao_nrf52840_plus/xiao_nrf52840_plus_nrf52840_sense.dts',
-                  compile_commands = blinky_path .. '/build/compile_commands.json',
-                  overlays = { blinky_path .. '/app.overlay' },
+                  dtsFile = zephyr_path .. '/boards/seeed/xiao_ble/xiao_ble_nrf52840_sense.dts',
+                  compile_commands = workspace_dir .. '/build/compile_commands.json',
+                  -- Adjust app.overlay path if it's located inside your 'app/' folder or root
+                  overlays = { 
+                    workspace_dir .. '/app/app.overlay', -- or workspace_dir .. '/app.overlay' if in root
+                  },
                 },
               },
             },
