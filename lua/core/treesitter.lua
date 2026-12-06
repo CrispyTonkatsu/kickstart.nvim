@@ -1,31 +1,42 @@
 return { -- Highlight, edit, and navigate code
   'nvim-treesitter/nvim-treesitter',
+  branch = 'main',
   lazy = false,
   build = ':TSUpdate',
-  opts = {
-    ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'wgsl' },
-    -- Autoinstall languages that are not installed
-    auto_install = true,
-    highlight = {
-      enable = true,
-      -- Some languages depend on vim's regex highlighting system (such as Ruby) for indent rules.
-      --  If you are experiencing weird indenting issues, add the language to
-      --  the list of additional_vim_regex_highlighting and disabled languages for indent.
-      additional_vim_regex_highlighting = { 'ruby' },
-    },
-    indent = { enable = true, disable = { 'ruby' } },
-  },
-
-  -- Configuring WGSL treesitter
   config = function()
-    vim.filetype.add({ extension = { wgsl = 'wgsl' } })
+    local languages = {
+      'bash',
+      'c',
+      'diff',
+      'html',
+      'lua',
+      'luadoc',
+      'markdown',
+      'markdown_inline',
+      'query',
+      'vim',
+      'vimdoc',
+      'wgsl',
+      'gdscript',
+    }
+
+    require('nvim-treesitter').install(languages)
+
+    vim.filetype.add { extension = { wgsl = 'wgsl' } }
     vim.treesitter.language.register('wgsl', 'wgsl')
 
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = "wgsl",
+    vim.api.nvim_create_autocmd('FileType', {
+      pattern = 'wgsl',
       callback = function()
         pcall(vim.treesitter.start)
       end,
     })
-  end
+
+    vim.api.nvim_create_autocmd('FileType', {
+      pattern = 'gdscript',
+      callback = function()
+        pcall(vim.treesitter.start)
+      end,
+    })
+  end,
 }

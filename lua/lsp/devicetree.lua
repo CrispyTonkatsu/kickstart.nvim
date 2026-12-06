@@ -1,6 +1,6 @@
 return {
   'neovim/nvim-lspconfig',
-  opts = function(_, opts)
+  opts = function(_)
     local lspconfig = require 'lspconfig'
     local configs = require 'lspconfig.configs'
     local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -40,7 +40,7 @@ return {
                   dtsFile = zephyr_path .. '/boards/seeed/xiao_ble/xiao_ble_nrf52840_sense.dts',
                   compile_commands = workspace_dir .. '/build/compile_commands.json',
                   -- Adjust app.overlay path if it's located inside your 'app/' folder or root
-                  overlays = { 
+                  overlays = {
                     workspace_dir .. '/app/app.overlay', -- or workspace_dir .. '/app.overlay' if in root
                   },
                 },
