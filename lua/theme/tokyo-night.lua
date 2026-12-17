@@ -6,6 +6,7 @@ return {
   config = function()
     require('tokyonight').setup {
       transparent = true,
+      day_brightness = 0.5
     }
   end,
 }
