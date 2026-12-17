@@ -5,9 +5,7 @@ return {
   opts = {},
   config = function()
     require('tokyonight').setup {
-      -- style = 'moon',
       transparent = true,
     }
-    vim.cmd 'colorscheme tokyonight-night'
   end,
 }
