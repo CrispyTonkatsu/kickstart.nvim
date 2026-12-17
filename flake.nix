@@ -26,23 +26,27 @@
             stylua
           ];
 
-          shellHook = ''
-            # Dynamically generate .luarc.json pointing to the exact current nix package stubs
-            cat << EOF > .luarc.json
-            {
-              "workspace": {
-                "library": [
-                  "${pkgs.neovim}/share/nvim/runtime/lua"
-                ]
-              },
-              "diagnostics": {
-                "globals": ["vim"]
-              }
-            }
-            EOF
+          shellHook =
+            if pkgs.stdenv.hostPlatform.isDarwin then
+              ""
+            else
+              ''
+                # Dynamically generate .luarc.json pointing to the exact current nix package stubs
+                cat << EOF > .luarc.json
+                {
+                  "workspace": {
+                    "library": [
+                      "${pkgs.neovim}/share/nvim/runtime/lua"
+                    ]
+                  },
+                  "diagnostics": {
+                    "globals": ["vim"]
+                  }
+                }
+                EOF
 
-            echo "LSP configuration generated for this nvim version."
-          '';
+                echo "LSP configuration generated for this nvim version."
+              '';
         };
       }
     );
